@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app" class="max-w-5xl mx-auto p-6">
+        <!-- 返回按钮 -->
+        <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-blue-600 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            返回首页
+        </a>
+
+        <!-- 播放器区域 -->
+        <div v-if="currentVideo" class="bg-black rounded-lg overflow-hidden shadow-2xl">
+            <video controls class="w-full aspect-video" :src="currentVideo.url"></video>
+        </div>
+
+        <!-- 视频详情 -->
+        <div v-if="currentVideo" class="mt-6">
+            <h1 class="text-2xl font-bold text-gray-900">{{ currentVideo.title }}</h1>
+            <div class="flex items-center justify-between border-b border-gray-200 pb-4 mt-4">
+                <div class="flex items-center gap-3">
+                    <img :src="currentVideo.avatar" class="w-12 h-12 rounded-full">
+                    <div>
+                        <p class="font-bold text-gray-900">{{ currentVideo.author }}</p>
+                        <p class="text-sm text-gray-500">{{ currentVideo.views }} 次观看</p>
+                    </div>
+                </div>
+                <button class="bg-red-600 text-white px-4 py-2 rounded-full font-bold hover:bg-red-700">订阅</button>
+            </div>
+
+            <div class="mt-4 bg-gray-200 p-4 rounded-lg">
+                <p class="text-gray-800 whitespace-pre-line">{{ currentVideo.desc }}</p>
+            </div>
+        </div>
+
+        <!-- 如果没找到视频 -->
+        <div v-else class="text-center py-20 text-gray-500">
+            <p>视频未找到或正在加载...</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        const { createApp, computed } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    videos: videoData,
+                    currentId: null
+                }
+            },
+            computed: {
+                currentVideo() {
+                    // 根据 URL 中的 id 查找对应的视频对象
+                    return this.videos.find(v => v.id === this.currentId);
+                }
+            },
+            mounted() {
+                // 解析 URL 参数
+                const urlParams = new URLSearchParams(window.location.search);
+                this.currentId = Number(urlParams.get('id'));
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

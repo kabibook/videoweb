@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频列表</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Vue.js -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app" class="max-w-6xl mx-auto p-6">
+        <!-- 顶部标题 -->
+        <header class="mb-8 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-gray-800">我的视频库</h1>
+            <span class="text-gray-500">共 {{ videos.length }} 个视频</span>
+        </header>
+
+        <!-- 视频网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div v-for="video in videos" :key="video.id" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <!-- 封面图 -->
+                <a :href="'player.html?id=' + video.id" class="block relative aspect-video">
+                    <img :src="video.cover" alt="video.title" class="w-full h-full object-cover">
+                    <!-- 时长标签 -->
+                    <span class="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white text-xs px-2 py-1 rounded">
+                        {{ video.duration }}
+                    </span>
+                </a>
+
+                <!-- 视频信息 -->
+                <div class="p-4 flex gap-3">
+                    <img :src="video.avatar" class="w-10 h-10 rounded-full flex-shrink-0">
+                    <div class="flex-1">
+                        <!-- 标题链接 -->
+                        <a :href="'player.html?id=' + video.id" class="font-bold text-gray-900 line-clamp-2 hover:text-blue-600">
+                            {{ video.title }}
+                        </a>
+                        <div class="text-sm text-gray-500 mt-1">
+                            <p>{{ video.author }}</p>
+                            <p>{{ video.views }} 观看 • {{ video.date }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    videos: videoData // 从 data.js 获取数据
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
